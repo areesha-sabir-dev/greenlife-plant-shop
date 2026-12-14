@@ -13,7 +13,9 @@ if (!process.env.JWT_SECRET) {
 }
 
 export const PORT = Number(process.env.PORT) || 5000;
-export const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/bakeryDB";
+// MONGODB_URI is the name Vercel's MongoDB Atlas integration sets automatically.
+export const MONGO_URI =
+  process.env.MONGO_URI || process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/bakeryDB";
 export const JWT_SECRET = process.env.JWT_SECRET;
 export const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
 // One or more allowed website addresses, comma separated (for CORS).

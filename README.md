@@ -50,7 +50,7 @@ Login, signup and contact are rate limited (for example 10 failed logins per 15 
 
 Two Vercel projects from the same GitHub repository:
 
-1. **Database:** create a free MongoDB Atlas cluster, allow access from anywhere (0.0.0.0/0, since Vercel has no fixed IP), and copy its connection string. Load the plants into it once from your computer: in `server/`, run `npm run seed` with `MONGO_URI` set to the Atlas string.
-2. **API project:** Root Directory `server`. Environment variables: `MONGO_URI` (Atlas string), `JWT_SECRET` (a new long random string), `CLIENT_ORIGIN` (the website's address, e.g. `https://your-shop.vercel.app`). Plant photos in `server/public/images` are served by Vercel at `/images/...`.
+1. **Database:** in the API project on Vercel, open Storage and add MongoDB Atlas with the Free plan (no credit card). It sets `MONGODB_URI` for you, which the server reads. Load the plants into it once from your computer: in `server/`, run `npm run seed` with `MONGO_URI` set to that connection string.
+2. **API project:** Root Directory `server`. Environment variables: `MONGODB_URI` (added by the Atlas integration; or set `MONGO_URI` yourself), `JWT_SECRET` (a new long random string), `CLIENT_ORIGIN` (the website's address, e.g. `https://your-shop.vercel.app`). Plant photos in `server/public/images` are served by Vercel at `/images/...`.
 3. **Website project:** Root Directory `client/client`, framework Create React App. Environment variable `REACT_APP_API_URL` = the API project's address (no trailing slash). `vercel.json` makes page refreshes on routes like `/plant/123` work.
 4. After both are live, set `CLIENT_ORIGIN` to the final website address and redeploy the API.
