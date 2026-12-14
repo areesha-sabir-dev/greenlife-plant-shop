@@ -11,6 +11,7 @@ import Plant from "./models/Plant.js";
 import Cart from "./models/Cart.js";
 import Order from "./models/Order.js";
 import Message from "./models/Message.js";
+import { plants as catalogue } from "./plantsData.js";
 
 const app = express();
 app.disable("x-powered-by");
@@ -29,11 +30,24 @@ const asText = (v) => (typeof v === "string" ? v.trim() : "");
 // many times, so the connection is made on the first request, not at startup).
 let dbReady = null;
 function connectDB() {
-  dbReady ??= mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 8000 }).catch((err) => {
-    dbReady = null; // try again on the next request
-    throw err;
-  });
+  dbReady ??= mongoose
+    .connect(MONGO_URI, { serverSelectionTimeoutMS: 8000 })
+    .then(fillEmptyCatalogue)
+    .catch((err) => {
+      dbReady = null; // try again on the next request
+      throw err;
+    });
   return dbReady;
+}
+
+// A brand-new database (e.g. a fresh Atlas cluster) gets the 45 plants automatically.
+// Matching by image means running this twice never creates duplicates.
+async function fillEmptyCatalogue() {
+  if ((await Plant.estimatedDocumentCount()) > 0) return;
+  await Plant.bulkWrite(
+    catalogue.map((p) => ({ updateOne: { filter: { image: p.image }, update: { $setOnInsert: p }, upsert: true } }))
+  );
+  console.log(`Empty database: added ${catalogue.length} plants`);
 }
 
 app.use("/api", async (req, res, next) => {

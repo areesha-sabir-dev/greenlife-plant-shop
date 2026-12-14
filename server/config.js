@@ -18,11 +18,16 @@ export const MONGO_URI =
   process.env.MONGO_URI || process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/bakeryDB";
 export const JWT_SECRET = process.env.JWT_SECRET;
 export const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
-// One or more allowed website addresses, comma separated (for CORS).
-export const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN || "http://localhost:3000")
-  .split(",")
+// The live website on Vercel; always allowed to use the API.
+export const SITE_ORIGIN = "https://greenlife-shop-nine.vercel.app";
+
+// Allowed website addresses for CORS: CLIENT_ORIGIN (comma separated) plus the live site.
+export const CLIENT_ORIGINS = [
+  ...(process.env.CLIENT_ORIGIN || "http://localhost:3000").split(","),
+  SITE_ORIGIN
+]
   .map((o) => o.trim().replace(/\/$/, ""))
-  .filter(Boolean);
+  .filter((o, i, all) => o && all.indexOf(o) === i);
 // Plant photos live in public/images. Locally Express serves them; on Vercel
 // the public/ folder is served by Vercel's CDN at the same /images/... paths.
 export const PUBLIC_DIR = path.join(__dirname, "public");
