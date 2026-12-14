@@ -5,7 +5,7 @@ import bcrypt from "bcryptjs";
 import { rateLimit } from "express-rate-limit";
 
 import { PORT, MONGO_URI, CLIENT_ORIGINS, PUBLIC_DIR } from "./config.js";
-import { requireAuth, requireAdmin, signToken, publicUser } from "./middleware/auth.js";
+import { requireAuth, requireAdmin, signToken, publicUser, applyAdminList } from "./middleware/auth.js";
 import User from "./models/User.js";
 import Plant from "./models/Plant.js";
 import Cart from "./models/Cart.js";
@@ -117,6 +117,7 @@ app.post("/api/login", loginLimit, accountLoginLimit, async (req, res) => {
   const user = await User.findOne({ email }).select("+password");
   const ok = user && (await bcrypt.compare(password, user.password));
   if (!ok) return res.status(400).json({ message: "Invalid email or password" });
+  await applyAdminList(user);
 
   res.json({ message: "Login successful", token: signToken(user), user: publicUser(user) });
 });

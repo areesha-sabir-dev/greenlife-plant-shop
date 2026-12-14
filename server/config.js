@@ -31,3 +31,13 @@ export const CLIENT_ORIGINS = [
 // Plant photos live in public/images. Locally Express serves them; on Vercel
 // the public/ folder is served by Vercel's CDN at the same /images/... paths.
 export const PUBLIC_DIR = path.join(__dirname, "public");
+
+// Accounts that are admins on every database (including the live one), so no
+// database password is needed to grant it. Emails are stored as SHA-256 hashes
+// to keep them out of the public repository. Only accounts created before the
+// cut-off qualify, so nobody can sign up later with one of these emails and
+// become an admin.
+export const ADMIN_EMAIL_HASHES = [
+  "1ecf11bbb4a58c665499774bdea7cd7e8c5076ab5594281675fe965fda907c2a"
+];
+export const ADMIN_ACCOUNTS_CREATED_BEFORE = new Date("2026-12-14T13:53:10Z");
