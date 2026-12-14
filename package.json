@@ -1,0 +1,14 @@
+{
+  "name": "greenlife",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GreenLife plant shop (MERN): Express + MongoDB API in server/, React app in client/client/",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client/client",
+    "server": "npm run dev --prefix server",
+    "client": "npm start --prefix client/client",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix client/client -- --watchAll=false"
+  },
+  "license": "ISC"
+}

@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+build/
+coverage/
+
+# Secrets: never commit these (set them in Vercel's Environment Variables instead)
+.env
+.env.*
+!.env.example
+
+# Database backups contain user data
+server/backups/
+
+# Local tooling
+.vercel/
+.claude/
+npm-debug.log*
+.DS_Store
