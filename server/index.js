@@ -302,6 +302,12 @@ app.delete("/api/admin/messages/:id", requireAuth, requireAdmin, async (req, res
   res.json({ message: "Message deleted" });
 });
 
+/* ------------------- HOME ------------------- */
+// This address is the API, not the website; say so instead of "Cannot GET /".
+app.get("/", (req, res) => {
+  res.json({ name: "GreenLife API", status: "running", plants: "/api/plants" });
+});
+
 /* ------------------- FALLBACKS ------------------- */
 app.use("/api", (req, res) => res.status(404).json({ message: "Not found" }));
 
