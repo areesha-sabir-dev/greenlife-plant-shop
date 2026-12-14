@@ -1,15 +1,56 @@
-# GreenLife plant shop
+# 🌿 GreenLife – Plant Shop
 
-A MERN shop: Express + MongoDB API in `server/`, React app in `client/client/`.
+A full-stack **MERN** plant shop: browse 45 plants, fill a cart, place orders, and message the shop through a contact inbox that the admin answers from inside the site.
 
-## Setup
+**🔗 Live demo:** https://greenlife-shop-nine.vercel.app — sign up with any email to try it.
+API: https://greenlife-plant-shop.vercel.app
+
+![Plants page](docs/screenshots/03-plants.jpg)
+
+## Features
+
+- **Accounts:** sign up and log in; passwords are hashed (bcrypt) and sessions use JWT. Login, signup and the contact form are rate limited.
+- **Catalogue:** 45 plants with photos, prices, descriptions and care tips.
+- **Cart & checkout:** a separate cart for every user, quantity changes, and orders whose prices and totals are calculated on the server.
+- **Contact inbox:** customers send messages and see the shop's replies on their Contact page, with a "new reply" badge in the navbar.
+- **Admin Messages page:** All / Unread tabs, mark as read, reply in the site, reply by email, delete.
+- **Responsive** layout for phones and desktops.
+
+> Demo store: there are no real payments; placed orders are only saved.
+
+## Screenshots
+
+| Product details | Cart |
+| --- | --- |
+| ![Plant details](docs/screenshots/04-plant-details.jpg) | ![Cart](docs/screenshots/05-cart.jpg) |
+| **Checkout** | **Contact page with a reply** |
+| ![Checkout](docs/screenshots/06-checkout.jpg) | ![Contact page with the shop's reply](docs/screenshots/07-contact-replies.jpg) |
+| **Admin: Messages** | **Login** |
+| ![Admin messages page](docs/screenshots/08-admin-messages.jpg) | ![Login page](docs/screenshots/01-login.jpg) |
+
+<p align="center"><img src="docs/screenshots/09-mobile-plants.jpg" alt="Plants page on a phone" width="280"></p>
+
+## Tech stack
+
+| Part | Built with |
+| --- | --- |
+| Frontend | React 19, React Router 7, Axios, plain CSS |
+| Backend | Node.js, Express 5, Mongoose 9, JWT, bcrypt, express-rate-limit |
+| Database | MongoDB (Atlas in production) |
+| Hosting | Vercel (website and API as two projects) |
+
+## Run it locally
+
+Express + MongoDB API in `server/`, React app in `client/client/`.
+
+### Setup
 
 1. Have MongoDB running on `127.0.0.1:27017` (or set `MONGO_URI`).
 2. Install dependencies: `npm run install:all`
 3. Server settings: copy `server/.env.example` to `server/.env` and set `JWT_SECRET` to a long random string.
 4. Load the plant catalogue: `npm run seed`
 
-## Run
+### Start
 
 In two terminals:
 
@@ -18,7 +59,7 @@ In two terminals:
 
 To point the client at another API, copy `client/client/.env.example` to `client/client/.env` and set `REACT_APP_API_URL`.
 
-## Useful scripts (run in `server/`)
+### Useful scripts (run in `server/`)
 
 - `npm run seed`: add or update the 45 plants. Plant ids stay the same, so carts and orders keep working.
 - `npm run make-admin -- you@example.com`: make a user an admin (Messages page, adding plants).
