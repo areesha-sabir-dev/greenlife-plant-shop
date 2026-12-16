@@ -14,13 +14,6 @@ API: https://greenlife-plant-shop.vercel.app
 
 <img width="300" alt="mobile view" src="docs/screenshots/mobile-view.jpg" />
 
-
-
-
-
-
-
-
 ## Features
 
 - **Accounts:** sign up and log in; passwords are hashed (bcrypt) and sessions use JWT. Login, signup and the contact form are rate limited.
