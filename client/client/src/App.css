@@ -5,6 +5,8 @@
    ========================================================= */
 
 :root {
+  /* Light design only (see the color-scheme meta tag in public/index.html) */
+  color-scheme: only light;
   --green-950: #0f2318;
   --green-900: #163524;
   --green-800: #1f4a32;
