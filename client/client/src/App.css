@@ -1425,6 +1425,108 @@ button:disabled {
 }
 
 /* =========================================================
+   Notices (toasts) and form errors
+   ========================================================= */
+/* Bottom right, so a notice never covers the header or its links */
+.toaster {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px 13px 14px;
+  border-radius: var(--radius);
+  border-left: 5px solid var(--green-500);
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(15, 35, 24, 0.28);
+  pointer-events: auto;
+  animation: toastIn 0.3s ease-out;
+}
+
+.toast-error {
+  border-left-color: var(--danger);
+}
+
+.toast-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green-600);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.toast-error .toast-icon {
+  background: var(--danger);
+}
+
+.toast p {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.toast-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  background: rgba(15, 35, 24, 0.08);
+  color: var(--text);
+}
+
+@keyframes toastIn {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Mistakes in a form (login, signup, contact), shown right above its button */
+.form-error,
+.form-box .form-error {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(230, 57, 70, 0.6);
+  border-radius: var(--radius-sm);
+  background: rgba(230, 57, 70, 0.22);
+  color: #ffe3e5;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-shadow: none;
+}
+
+/* =========================================================
    Smaller screens
    ========================================================= */
 @media (max-width: 1100px) {
@@ -1442,6 +1544,11 @@ button:disabled {
 
 /* Phones: one-line header (logo + ☰); the links open in a panel below it */
 @media (max-width: 760px) {
+  .toaster {
+    bottom: 16px;
+    right: 16px;
+  }
+
   .navbar {
     flex-wrap: wrap;
     justify-content: space-between;

@@ -17,6 +17,7 @@ function Contact() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState("");
+  const [error, setError] = useState("");
   const [history, setHistory] = useState([]);
   // Replies that were new when this visit began; they stay labelled "New reply"
   // even after being marked as seen on the server.
@@ -73,10 +74,11 @@ function Contact() {
   async function handleSubmit(e) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
-      alert("Please fill all fields");
+      setError("Please fill all fields");
       return;
     }
 
+    setError("");
     setBusy(true);
     try {
       const res = await api.post("/contact", { name, email, message });
@@ -84,7 +86,7 @@ function Contact() {
       setMessage("");
       loadHistory();
     } catch (err) {
-      alert(errorMessage(err, "Failed to send message"));
+      setError(errorMessage(err, "Failed to send message"));
     } finally {
       setBusy(false);
     }
@@ -101,7 +103,10 @@ function Contact() {
             placeholder="Your Name"
             className="contact-input"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError("");
+            }}
           />
 
           <input
@@ -109,7 +114,10 @@ function Contact() {
             placeholder="Your Email"
             className="contact-input"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setError("");
+            }}
           />
 
           <textarea
@@ -120,8 +128,11 @@ function Contact() {
             onChange={(e) => {
               setMessage(e.target.value);
               setSent("");
+              setError("");
             }}
           ></textarea>
+
+          {error && <p className="form-error" role="alert">{error}</p>}
 
           <button type="submit" className="contact-btn" disabled={busy}>
             {busy ? "Sending..." : "Send Message"}

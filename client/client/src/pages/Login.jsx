@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { useNavigate, Link, Navigate } from "react-router-dom";
+import { useNavigate, Link, Navigate, useLocation } from "react-router-dom";
 import api, { saveSession, getToken, errorMessage } from "../api";
 
 function Login() {
-  const [email, setEmail] = useState("");
+  const { state } = useLocation();
+  const [email, setEmail] = useState(state?.email || "");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   if (getToken()) return <Navigate to="/home" replace />;
@@ -13,18 +15,19 @@ function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (!email || !password) {
-      alert("Please fill all fields");
+    if (!email.trim() || !password) {
+      setError("Please fill all fields");
       return;
     }
 
+    setError("");
     setBusy(true);
     try {
       const res = await api.post("/login", { email, password });
       saveSession(res.data.token, res.data.user);
       navigate("/home");
     } catch (err) {
-      alert(errorMessage(err, "Login failed"));
+      setError(errorMessage(err, "Login failed"));
     } finally {
       setBusy(false);
     }
@@ -36,10 +39,18 @@ function Login() {
         <h1>Login</h1>
         <form onSubmit={handleSubmit}>
           <label>Email</label>
-          <input type="email" placeholder="Enter Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input type="email" placeholder="Enter Email" value={email} onChange={(e) => { setEmail(e.target.value); setError(""); }} />
 
           <label>Password</label>
-          <input type="password" placeholder="Enter Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input
+            type="password"
+            placeholder="Enter Password"
+            value={password}
+            autoFocus={Boolean(state?.email)}
+            onChange={(e) => { setPassword(e.target.value); setError(""); }}
+          />
+
+          {error && <p className="form-error" role="alert">{error}</p>}
 
           <button type="submit" disabled={busy}>{busy ? "Logging in..." : "Login"}</button>
         </form>

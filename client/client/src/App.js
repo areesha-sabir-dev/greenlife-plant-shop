@@ -13,6 +13,7 @@ import AllPlantDetails from "./pages/AllPlantDetails";
 import AdminMessages from "./pages/AdminMessages";
 import ProtectedLayout from "./components/ProtectedLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Toaster from "./components/Toaster";
 
 import './App.css';
 
@@ -38,6 +39,7 @@ function App() {
         </Route>
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
+      <Toaster />
     </BrowserRouter>
   );
 }

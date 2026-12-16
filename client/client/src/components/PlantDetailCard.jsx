@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import api, { errorMessage, imageUrl } from "../api";
+import { toast } from "../toast";
 
 // One plant's full details (photo, price, description, care, Add to Cart).
 // Used on a single plant's page and, repeated, on the all-plants details page.
@@ -16,7 +17,7 @@ function PlantDetailCard({ plant, Heading = "h1", linkToPage = false }) {
       await api.post("/cart", { plantId: plant._id, quantity: 1 });
       setAdded(true);
     } catch (err) {
-      alert(errorMessage(err, "Failed to add to cart"));
+      toast.error(errorMessage(err, "Failed to add to cart"));
     } finally {
       setAdding(false);
     }

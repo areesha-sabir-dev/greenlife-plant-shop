@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api, { errorMessage } from "../api";
+import { toast } from "../toast";
 
 function Checkout() {
   const navigate = useNavigate();
@@ -28,7 +29,7 @@ function Checkout() {
       const res = await request();
       setCartItems(res.data);
     } catch (err) {
-      alert(errorMessage(err, fallback));
+      toast.error(errorMessage(err, fallback));
     } finally {
       setBusy(false);
     }
@@ -49,7 +50,7 @@ function Checkout() {
       setPlacedOrder(res.data.order);
       setCartItems([]);
     } catch (err) {
-      alert(errorMessage(err, "Failed to place order"));
+      toast.error(errorMessage(err, "Failed to place order"));
     } finally {
       setBusy(false);
     }

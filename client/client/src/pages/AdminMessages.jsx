@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import api, { emitUnreadCount, errorMessage, getUser, refreshUser } from "../api";
+import { toast } from "../toast";
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleString(undefined, {
@@ -58,7 +59,7 @@ function AdminMessages() {
       await api.patch(`/admin/messages/${msg._id}`, { read: !msg.read });
       update(messages.map((m) => (m._id === msg._id ? { ...m, read: !msg.read } : m)));
     } catch (err) {
-      alert(errorMessage(err, "Failed to update message"));
+      toast.error(errorMessage(err, "Failed to update message"));
     } finally {
       setBusyId(null);
     }
@@ -66,15 +67,16 @@ function AdminMessages() {
 
   const sendReply = async (msg) => {
     const text = (drafts[msg._id] || "").trim();
-    if (!text) return alert("Please write a reply");
+    if (!text) return toast.error("Please write a reply");
     setBusyId(msg._id);
     try {
       const res = await api.post(`/admin/messages/${msg._id}/reply`, { text });
       update(messages.map((m) => (m._id === msg._id ? { ...m, ...res.data } : m)));
       setDrafts((d) => ({ ...d, [msg._id]: "" }));
       setEditing((e) => ({ ...e, [msg._id]: false }));
+      toast.success(`Reply sent to ${msg.name}`);
     } catch (err) {
-      alert(errorMessage(err, "Failed to send reply"));
+      toast.error(errorMessage(err, "Failed to send reply"));
     } finally {
       setBusyId(null);
     }
@@ -93,8 +95,9 @@ function AdminMessages() {
     try {
       await api.delete(`/admin/messages/${msg._id}`);
       update(messages.filter((m) => m._id !== msg._id));
+      toast.success("Message deleted");
     } catch (err) {
-      alert(errorMessage(err, "Failed to delete message"));
+      toast.error(errorMessage(err, "Failed to delete message"));
     } finally {
       setBusyId(null);
     }

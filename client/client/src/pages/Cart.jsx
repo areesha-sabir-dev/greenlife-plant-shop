@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api, { errorMessage, imageUrl } from "../api";
+import { toast } from "../toast";
 
 function Cart() {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ function Cart() {
       const res = await api.delete(`/cart/${id}`);
       setCartItems(res.data);
     } catch (err) {
-      alert(errorMessage(err, "Failed to remove item"));
+      toast.error(errorMessage(err, "Failed to remove item"));
     }
   };
 
