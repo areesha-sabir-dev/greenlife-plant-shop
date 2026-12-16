@@ -6,8 +6,7 @@ import api, {
   onCartCount,
   onUnreadCount,
   onReplyCount,
-  refreshUser,
-  LAST_PLANT_KEY
+  refreshUser
 } from "../api";
 
 function Navbar() {
@@ -52,14 +51,9 @@ function Navbar() {
     return stop;
   }, [isAdmin]);
 
-  // Remember the plant being viewed, so "Plant Details" can reopen it later.
+  // "Plant Details" lists every plant (/details); it also stays highlighted
+  // while one plant's own page (/plant/:id) is open.
   const viewingId = pathname.match(/^\/plant\/([^/]+)$/)?.[1];
-  useEffect(() => {
-    if (viewingId) localStorage.setItem(LAST_PLANT_KEY, viewingId);
-  }, [viewingId]);
-  const lastPlantId = viewingId || localStorage.getItem(LAST_PLANT_KEY);
-  // No plant viewed yet: /details opens the first plant.
-  const detailsTo = lastPlantId ? `/plant/${lastPlantId}` : "/details";
 
   const handleLogout = () => {
     clearSession();
@@ -75,7 +69,7 @@ function Navbar() {
         <li><NavLink to="/about">About</NavLink></li>
         <li><NavLink to="/plant" end>Plants</NavLink></li>
         <li>
-          <NavLink to={detailsTo} className={() => (viewingId ? "active" : "")}>
+          <NavLink to="/details" className={({ isActive }) => (isActive || viewingId ? "active" : "")}>
             Plant Details
           </NavLink>
         </li>

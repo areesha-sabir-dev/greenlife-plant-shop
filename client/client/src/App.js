@@ -9,7 +9,7 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import FirstPlantRedirect from "./pages/FirstPlantRedirect";
+import AllPlantDetails from "./pages/AllPlantDetails";
 import AdminMessages from "./pages/AdminMessages";
 import ProtectedLayout from "./components/ProtectedLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -28,7 +28,7 @@ function App() {
             <Route path="/home" element={<Home />} />
             <Route path="/plant" element={<Plants />} />
             <Route path="/plant/:id" element={<PlantsDetail/>}/>
-            <Route path="/details" element={<FirstPlantRedirect />} />
+            <Route path="/details" element={<AllPlantDetails />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/about" element={<About />} />

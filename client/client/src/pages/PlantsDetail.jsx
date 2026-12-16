@@ -1,35 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import api, { errorMessage, imageUrl } from "../api";
+import api, { errorMessage } from "../api";
+import PlantDetailCard from "../components/PlantDetailCard";
 
 function PlantsDetail() {
   const { id } = useParams();
   const [plant, setPlant] = useState(null);
   const [error, setError] = useState("");
-  const [adding, setAdding] = useState(false);
-  const [added, setAdded] = useState(false);
 
   useEffect(() => {
     setPlant(null);
     setError("");
-    setAdded(false);
     api
       .get(`/plants/${id}`)
       .then((res) => setPlant(res.data))
       .catch((err) => setError(errorMessage(err, "Failed to load plant")));
   }, [id]);
-
-  const handleAddToCart = async () => {
-    setAdding(true);
-    try {
-      await api.post("/cart", { plantId: plant._id, quantity: 1 });
-      setAdded(true);
-    } catch (err) {
-      alert(errorMessage(err, "Failed to add to cart"));
-    } finally {
-      setAdding(false);
-    }
-  };
 
   // Back link and "Plants › name" trail, shown above the plant (and while it loads).
   const trail = (
@@ -55,23 +41,8 @@ function PlantsDetail() {
   return (
     <div className="plant-details-page">
       {trail}
-      <div className="plant-card">
-        <img src={imageUrl(plant.image)} alt={plant.name} className="plant-details-image" />
-        <div className="plant-info">
-          <h1>{plant.name}</h1>
-          <p>Price: Rs {plant.price}</p>
-          {plant.description && <p className="plant-extra">{plant.description}</p>}
-          {plant.care && <p className="plant-extra"><strong>Care:</strong> {plant.care}</p>}
-          <button className="add-to-cart-btn" onClick={handleAddToCart} disabled={adding}>
-            {adding ? "Adding..." : added ? "Add another" : "Add to Cart"}
-          </button>
-          {added && (
-            <p className="plant-extra">
-              Added to your cart. <Link to="/cart">Go to cart</Link>
-            </p>
-          )}
-        </div>
-      </div>
+      {/* key: a fresh card (and Add to Cart state) for each plant */}
+      <PlantDetailCard key={plant._id} plant={plant} />
     </div>
   );
 }

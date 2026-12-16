@@ -851,10 +851,21 @@ button:disabled {
   color: var(--white);
 }
 
-.plant-info h1 {
+.plant-info .plant-detail-name {
   margin: 0;
   font-size: 32px;
   text-shadow: var(--text-shadow);
+}
+
+.plant-detail-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.plant-detail-name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--mint);
+  text-underline-offset: 6px;
 }
 
 .plant-info p {
@@ -864,7 +875,7 @@ button:disabled {
   color: var(--mint);
 }
 
-.plant-info h1 + p {
+.plant-info .plant-detail-price {
   padding: 5px 16px;
   border-radius: 999px;
   background: rgba(168, 230, 195, 0.15);
@@ -904,6 +915,46 @@ button:disabled {
   .plant-info {
     flex: 1;
   }
+}
+
+/* All plants' details (/details) */
+.all-details-list {
+  display: grid;
+  gap: 28px;
+}
+
+.details-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: -8px 0 26px;
+}
+
+.details-search input {
+  flex: 1 1 260px;
+  max-width: 420px;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.details-search input:focus {
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 3px rgba(168, 230, 195, 0.45);
+}
+
+.details-search span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* =========================================================
