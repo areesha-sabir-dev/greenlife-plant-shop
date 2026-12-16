@@ -5,8 +5,6 @@ A full-stack **MERN** plant shop: browse 45 plants, fill a cart, place orders, a
 **🔗 Live demo:** https://greenlife-shop-nine.vercel.app — sign up with any email to try it.
 API: https://greenlife-plant-shop.vercel.app
 
-![Plants page](docs/screenshots/03-plants.jpg)
-
 ## Features
 
 - **Accounts:** sign up and log in; passwords are hashed (bcrypt) and sessions use JWT. Login, signup and the contact form are rate limited.
@@ -17,18 +15,6 @@ API: https://greenlife-plant-shop.vercel.app
 - **Responsive** layout for phones and desktops.
 
 > Demo store: there are no real payments; placed orders are only saved.
-
-## Screenshots
-
-| Product details | Cart |
-| --- | --- |
-| ![Plant details](docs/screenshots/04-plant-details.jpg) | ![Cart](docs/screenshots/05-cart.jpg) |
-| **Checkout** | **Contact page with a reply** |
-| ![Checkout](docs/screenshots/06-checkout.jpg) | ![Contact page with the shop's reply](docs/screenshots/07-contact-replies.jpg) |
-| **Admin: Messages** | **Login** |
-| ![Admin messages page](docs/screenshots/08-admin-messages.jpg) | ![Login page](docs/screenshots/01-login.jpg) |
-
-<p align="center"><img src="docs/screenshots/09-mobile-plants.jpg" alt="Plants page on a phone" width="280"></p>
 
 ## Tech stack
 
