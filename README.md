@@ -12,6 +12,8 @@ API: https://greenlife-plant-shop.vercel.app
 <img width="954" height="442" alt="checkout" src="https://github.com/user-attachments/assets/9c536b10-af97-4c8e-919c-4a44ef301d28" />
 <img width="952" height="439" alt="contact" src="https://github.com/user-attachments/assets/17569e30-c900-4687-a685-09d910ad9a86" />
 
+<img width="300" alt="admin messages on phone" src="docs/screenshots/mobile-admin-messages.jpg" />
+
 
 
 
