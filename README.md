@@ -10,6 +10,10 @@ API: https://greenlife-plant-shop.vercel.app
 <img width="959" height="443" alt="plants page" src="https://github.com/user-attachments/assets/ddfec10e-ba2a-401a-9b53-ce6fdd350645" />
 <img width="949" height="443" alt="cart" src="https://github.com/user-attachments/assets/11f78ca8-1d78-468f-90ce-e2623c83ef94" />
 <img width="954" height="442" alt="checkout" src="https://github.com/user-attachments/assets/9c536b10-af97-4c8e-919c-4a44ef301d28" />
+<img width="952" height="439" alt="contact" src="https://github.com/user-attachments/assets/17569e30-c900-4687-a685-09d910ad9a86" />
+
+
+
 
 
 
