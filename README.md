@@ -1,12 +1,14 @@
 # 🌿 GreenLife – Plant Shop
 
+[![Tests](https://github.com/areesha-sabir-dev/greenlife-plant-shop/actions/workflows/tests.yml/badge.svg)](https://github.com/areesha-sabir-dev/greenlife-plant-shop/actions/workflows/tests.yml)
+
 A full-stack **MERN** plant shop: browse 45 plants, fill a cart, place orders, and message the shop through a contact inbox that the admin answers from inside the site.
 
 **🔗 Live demo:** https://greenlife-shop-nine.vercel.app — sign up with any email to try it.
 API: https://greenlife-plant-shop.vercel.app
 
 <img width="953" alt="signup" src="docs/screenshots/signup.webp" />
-<img width="954" height="441" alt="wecome" src="https://github.com/user-attachments/assets/6d3dcd48-be58-42cc-b5a0-b796b30aa1c4" />
+<img width="954" height="441" alt="welcome page" src="https://github.com/user-attachments/assets/6d3dcd48-be58-42cc-b5a0-b796b30aa1c4" />
 <img width="959" height="443" alt="plants page" src="https://github.com/user-attachments/assets/ddfec10e-ba2a-401a-9b53-ce6fdd350645" />
 <img width="949" height="443" alt="cart" src="https://github.com/user-attachments/assets/11f78ca8-1d78-468f-90ce-e2623c83ef94" />
 <img width="954" height="442" alt="checkout" src="https://github.com/user-attachments/assets/9c536b10-af97-4c8e-919c-4a44ef301d28" />
