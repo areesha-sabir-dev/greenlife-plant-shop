@@ -2,11 +2,14 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import api, { errorMessage } from "../api";
 import { toast } from "../toast";
+import PasswordInput from "../components/PasswordInput";
+import { PASSWORD_RULES, isStrongEnough } from "../passwordRules";
 
 function Signup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -14,12 +17,16 @@ function Signup() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (!name.trim() || !email.trim() || !password) {
+    if (!name.trim() || !email.trim() || !password || !confirm) {
       setError("Please fill all fields");
       return;
     }
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters");
+    if (!isStrongEnough(password)) {
+      setError("Password must be at least 6 characters, with a letter and a number");
+      return;
+    }
+    if (password !== confirm) {
+      setError("Passwords do not match");
       return;
     }
 
@@ -47,8 +54,39 @@ function Signup() {
           <label>Email</label>
           <input type="email" placeholder="Enter Email" value={email} onChange={(e) => { setEmail(e.target.value); setError(""); }} />
 
-          <label>Password</label>
-          <input type="password" placeholder="At least 6 characters" value={password} onChange={(e) => { setPassword(e.target.value); setError(""); }} />
+          <PasswordInput
+            id="signup-password"
+            label="Password"
+            placeholder="Enter Password"
+            autoComplete="new-password"
+            aria-describedby="password-rules"
+            value={password}
+            onChange={(e) => { setPassword(e.target.value); setError(""); }}
+          />
+          <ul id="password-rules" className="password-rules">
+            {PASSWORD_RULES.map((rule) => {
+              const met = rule.test(password);
+              return (
+                <li key={rule.label} className={met ? "met" : ""}>
+                  <span aria-hidden="true">{met ? "✓" : "○"}</span> {rule.label}
+                </li>
+              );
+            })}
+          </ul>
+
+          <PasswordInput
+            id="signup-confirm"
+            label="Confirm Password"
+            placeholder="Enter Password again"
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(e) => { setConfirm(e.target.value); setError(""); }}
+          />
+          {confirm && (
+            <p className={`password-match${confirm === password ? " met" : ""}`}>
+              {confirm === password ? "✓ Passwords match" : "Passwords do not match"}
+            </p>
+          )}
 
           {error && <p className="form-error" role="alert">{error}</p>}
 

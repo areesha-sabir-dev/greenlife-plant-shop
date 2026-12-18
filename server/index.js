@@ -88,6 +88,15 @@ const signupLimit = limit(60, 5, "Too many accounts created from this network. P
 const contactLimit = limit(60, 10, "Too many messages sent. Please try again later.");
 
 /* ------------------- AUTH ------------------- */
+// Why a new password is refused, or "" if it is fine. The signup page shows the same
+// rules (client/client/src/passwordRules.js), so change both together.
+function passwordProblem(password) {
+  if (password.length < 6) return "Password must be at least 6 characters";
+  if (!/\p{L}/u.test(password)) return "Password must include at least one letter";
+  if (!/\d/.test(password)) return "Password must include at least one number";
+  return "";
+}
+
 app.post("/api/signup", signupLimit, async (req, res) => {
   const name = asText(req.body.name);
   const email = asText(req.body.email).toLowerCase();
@@ -97,8 +106,8 @@ app.post("/api/signup", signupLimit, async (req, res) => {
     return res.status(400).json({ message: "Please fill all fields" });
   if (!EMAIL_RE.test(email))
     return res.status(400).json({ message: "Please enter a valid email" });
-  if (password.length < 6)
-    return res.status(400).json({ message: "Password must be at least 6 characters" });
+  const problem = passwordProblem(password);
+  if (problem) return res.status(400).json({ message: problem });
 
   if (await User.exists({ email }))
     return res.status(409).json({ message: "User already exists" });

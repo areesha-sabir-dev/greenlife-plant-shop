@@ -434,6 +434,73 @@ button:disabled {
   font-size: 16px;
 }
 
+/* Password box with its show/hide (eye) button */
+.password-field {
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.form-box .password-field input {
+  margin-bottom: 0;
+  padding-right: 50px;
+}
+
+/* Edge adds its own eye; ours replaces it */
+.password-field input::-ms-reveal {
+  display: none;
+}
+
+.form-box .password-toggle,
+.form-box .password-toggle:hover:not(:disabled) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+
+.form-box .password-toggle:hover:not(:disabled) {
+  color: var(--mint);
+}
+
+/* Signup: what the password still needs, ticked off while typing */
+.password-rules {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.7;
+  text-shadow: var(--text-shadow);
+}
+
+.password-rules span {
+  display: inline-block;
+  width: 16px;
+}
+
+.form-box .password-match {
+  margin: 6px 0 0;
+  color: #ffc9cd;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.password-rules .met,
+.form-box .password-match.met {
+  color: var(--mint);
+  font-weight: 600;
+}
+
 .form-box p {
   margin: 20px 0 0;
   text-shadow: var(--text-shadow);

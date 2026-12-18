@@ -66,7 +66,7 @@ Every route except signup, login and the plant list and details needs an `Author
 
 | Method | Path | What it does |
 | --- | --- | --- |
-| POST | `/api/signup` | Create an account (`name`, `email`, `password` of 6+ characters) |
+| POST | `/api/signup` | Create an account (`name`, `email`, `password` of 6+ characters with a letter and a number) |
 | POST | `/api/login` | Returns `{ token, user }` |
 | GET | `/api/me` | The logged-in user |
 | GET | `/api/plants`, `/api/plants/:id` | The catalogue |

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link, Navigate, useLocation } from "react-router-dom";
 import api, { saveSession, getToken, errorMessage } from "../api";
+import PasswordInput from "../components/PasswordInput";
 
 function Login() {
   const { state } = useLocation();
@@ -41,10 +42,11 @@ function Login() {
           <label>Email</label>
           <input type="email" placeholder="Enter Email" value={email} onChange={(e) => { setEmail(e.target.value); setError(""); }} />
 
-          <label>Password</label>
-          <input
-            type="password"
+          <PasswordInput
+            id="login-password"
+            label="Password"
             placeholder="Enter Password"
+            autoComplete="current-password"
             value={password}
             autoFocus={Boolean(state?.email)}
             onChange={(e) => { setPassword(e.target.value); setError(""); }}
